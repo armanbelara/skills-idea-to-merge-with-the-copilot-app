@@ -18,3 +18,5 @@ Project context Copilot should apply to every session in this repository.
 
 - Persist bookmarks in the browser using `localStorage`. There is no server or database.
 - Run browser-only code (anything that reads or writes `localStorage`) only inside components hydrated with a `client:load` boundary, so server-side rendering and the static build never touch `localStorage`.
+  - `client:load` components still render once at build time, so never access `localStorage` at module scope or during render. Read and write it only in browser-only paths: mount hooks (for example `useEffect`) and event handlers.
+  - An Astro component's plain `<script>` block already runs only in the browser, so it can use `localStorage` directly.
